@@ -1,0 +1,20 @@
+# Offline "web": fetch_url reads these pages (tools.fetch_live: false). Keys are URLs.
+https://blog.example/serving-checklist: |
+  LLM serving checklist
+  1. Measure time to first token (TTFT) and time per output token separately.
+  2. Load test at several concurrency levels and plot throughput against p95 latency.
+  3. Quantize weights to INT4 and confirm quality on your own evaluation set.
+  4. Autoscale on queue depth, not only on CPU utilization.
+  5. Report cost per million tokens at your latency target.
+
+https://news.example/quantization-roundup: |
+  Quantization roundup
+  This month's releases focus on 4-bit inference. Weight-only INT4 formats such as AWQ and GPTQ are now
+  supported by most serving engines, and GGUF k-quants remain the default for CPU inference with llama.cpp.
+  Teams report that INT4 models fit on smaller GPUs, but recommend checking task accuracy after quantization.
+
+https://blog.example/gpu-tips: |
+  Five tips for faster GPU inference
+  Batch requests so the GPU stays busy. Keep the KV cache in mind when choosing a maximum context length.
+  Prefer INT4 weights when memory is the bottleneck. Measure tail latency, not just averages.
+  Profile before buying more hardware.

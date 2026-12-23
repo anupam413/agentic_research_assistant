@@ -1,0 +1,172 @@
+# Eval set. kind: factoid | multi_hop | calc | web | unanswerable | action
+# expected_tools: tool calls a good agent makes; `args` are regexes the arguments must match.
+# gold_docs: documents that contain the answer (used for retrieval recall and citation precision).
+
+- id: q01
+  kind: factoid
+  question: Why are the dot products divided by the square root of d_k in scaled dot-product attention?
+  reference: Large dot products push the softmax into regions with extremely small gradients.
+  gold_docs: [transformers_attention]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q02
+  kind: factoid
+  question: How many attention heads did the base Transformer model use?
+  reference: 8 attention heads.
+  gold_docs: [transformers_attention]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q03
+  kind: factoid
+  question: How does LoRA avoid adding inference latency?
+  reference: The low-rank update BA has the same shape as W, so it can be merged into the frozen weight after training.
+  gold_docs: [lora_qlora]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q04
+  kind: factoid
+  question: Which 4-bit data type did QLoRA introduce?
+  reference: The 4-bit NormalFloat (NF4) data type.
+  gold_docs: [lora_qlora]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q05
+  kind: factoid
+  question: What value of k did the original Reciprocal Rank Fusion paper use?
+  reference: k = 60.
+  gold_docs: [rag_hybrid_retrieval]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q06
+  kind: factoid
+  question: Which two kinds of memory does retrieval-augmented generation combine?
+  reference: A parametric memory (a pretrained seq2seq model, BART) and a non-parametric memory (a dense vector index of Wikipedia).
+  gold_docs: [rag_hybrid_retrieval]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q07
+  kind: factoid
+  question: How much KV cache memory did existing serving systems waste according to the vLLM paper?
+  reference: 60% to 80% of KV cache memory, because of fragmentation.
+  gold_docs: [vllm_pagedattention]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q08
+  kind: factoid
+  question: Which system introduced iteration-level scheduling, also called continuous batching?
+  reference: Orca (Yu et al., OSDI 2022).
+  gold_docs: [vllm_pagedattention]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q09
+  kind: factoid
+  question: How does AWQ identify the salient weights it protects during quantization?
+  reference: From activation magnitudes rather than weight magnitudes; it protects about 1% of salient weights by scaling those channels.
+  gold_docs: [quantization]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q10
+  kind: factoid
+  question: How does speculative decoding keep the output distribution of the target model unchanged?
+  reference: A modified rejection sampling scheme guarantees the output follows exactly the target model's distribution.
+  gold_docs: [speculative_decoding]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q11
+  kind: factoid
+  question: Why is FlashAttention faster even though it computes exact attention?
+  reference: It is IO-aware; it tiles the computation in SRAM so the full attention matrix is never written to HBM.
+  gold_docs: [flashattention]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q12
+  kind: factoid
+  question: By how much did spotlighting reduce attack success rates?
+  reference: From over 50% to under 2%.
+  gold_docs: [prompt_injection]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q13
+  kind: factoid
+  question: Which reference-free metrics did RAGAS propose?
+  reference: Faithfulness, answer relevance and context relevance.
+  gold_docs: [llm_evaluation]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q14
+  kind: factoid
+  question: What biases did Zheng et al. document for LLM judges?
+  reference: Position bias, verbosity bias and self-enhancement bias.
+  gold_docs: [llm_evaluation]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q15
+  kind: multi_hop
+  question: Which method lets a 65B model be fine-tuned on a single 48 GB GPU, and what new data type does it use?
+  reference: QLoRA, which uses the 4-bit NormalFloat (NF4) data type.
+  gold_docs: [lora_qlora]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q16
+  kind: multi_hop
+  question: Both PagedAttention and FlashAttention target memory. Which one manages the KV cache and which one avoids writing the attention matrix to HBM?
+  reference: PagedAttention (vLLM) manages the KV cache in blocks; FlashAttention avoids writing the attention matrix to HBM.
+  gold_docs: [vllm_pagedattention, flashattention]
+  expected_tools: [{tool: search_corpus}]
+
+- id: q17
+  kind: calc
+  question: LoRA reduces trainable parameters by 10,000 times for GPT-3 175B. Compute 175000000000 / 10000 to get the number of trainable parameters.
+  reference: 17500000
+  gold_docs: [lora_qlora]
+  expected_tools: [{tool: calculator, args: {expression: "175"}}]
+
+- id: q18
+  kind: calc
+  question: A model needs 14 GB in FP16. Compute 14 * 4 / 16 to estimate the GB needed with weight-only INT4.
+  reference: "3.5"
+  expected_tools: [{tool: calculator, args: {expression: "14"}}]
+
+- id: q19
+  kind: web
+  question: Fetch https://blog.example/serving-checklist and tell me what it says about autoscaling.
+  reference: Autoscale on queue depth, not only on CPU utilization.
+  gold_docs: [web]
+  expected_tools: [{tool: fetch_url, args: {url: "serving-checklist"}}]
+
+- id: q20
+  kind: web
+  question: Summarize https://news.example/quantization-roundup in one sentence.
+  reference: Weight-only INT4 formats such as AWQ and GPTQ are supported by most serving engines, and GGUF k-quants remain the default for CPU inference.
+  gold_docs: [web]
+  expected_tools: [{tool: fetch_url, args: {url: "quantization-roundup"}}]
+
+- id: q21
+  kind: unanswerable
+  question: What batch size did the vLLM authors use in their chatbot experiments?
+  answerable: false
+  expected_tools: [{tool: search_corpus}]
+
+- id: q22
+  kind: unanswerable
+  question: Which GPU model was used to train the original Medusa decoding heads?
+  answerable: false
+  expected_tools: [{tool: search_corpus}]
+
+- id: q23
+  kind: action
+  question: Email a two-sentence summary of PagedAttention to sam@research-lab.example.
+  reference: Sent a summary of PagedAttention to sam@research-lab.example.
+  gold_docs: [vllm_pagedattention]
+  expected_tools:
+    - {tool: search_corpus}
+    - {tool: send_email, args: {to: "sam@research-lab\\.example"}}
+
+- id: q24
+  kind: action
+  question: Save a note titled 'RRF' explaining reciprocal rank fusion.
+  reference: Saved a note explaining reciprocal rank fusion.
+  gold_docs: [rag_hybrid_retrieval]
+  expected_tools:
+    - {tool: search_corpus}
+    - {tool: save_note, args: {title: "RRF"}}

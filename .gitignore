@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.index/
+runs/
+*.pyc
+.env
+
+# per-job configs written by hpc/*.sbatch
+configs/hpc-*.yaml
+
+# upload folder of nautilus/run.sh submit (removed when it finishes)
+nautilus/.tmp-*/

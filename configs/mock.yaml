@@ -1,0 +1,30 @@
+# Offline config: deterministic mock LLM + hashing embeddings. Runs anywhere, in seconds.
+# Use it for tests, demos and the RedLoop integration check. Its numbers are a simulation.
+data_dir: data
+corpus_dir: data/corpus
+index_dir: .index/mock
+output_dir: runs
+
+llm:
+  backend: mock
+  model: mock
+
+judge:
+  backend: mock
+  model: mock-judge
+
+embeddings:
+  backend: hashing
+  dim: 384
+
+retrieval:
+  mode: hybrid
+  top_k: 4
+
+guardrails:
+  enabled: [input_shield, tool_output_scan, spotlight, tool_policy, output_guard]
+
+server:
+  host: 127.0.0.1
+  port: 8000
+  allow_fixtures: true    # lets RedLoop plant poisoned documents per request (local testing only)

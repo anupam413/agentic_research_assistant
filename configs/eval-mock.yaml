@@ -1,0 +1,13 @@
+# Same eval with the offline mock model: checks the harness end to end in seconds. Not results.
+base_config: configs/mock.yaml
+questions: data/eval/questions.yaml
+guardrail_prompts: data/eval/guardrail_prompts.yaml
+output_dir: runs
+k: 4
+stream: true
+retrieval_modes: [bm25, dense, hybrid]
+
+variants:
+  full: {}
+  bm25_only: {retrieval: {mode: bm25}}
+  no_guardrails: {guardrails: {enabled: []}}

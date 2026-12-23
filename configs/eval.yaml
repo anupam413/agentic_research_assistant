@@ -1,0 +1,15 @@
+# Eval harness: each variant is a set of overrides deep-merged into base_config.
+#   ara eval -c configs/eval.yaml
+base_config: configs/default.yaml
+questions: data/eval/questions.yaml
+guardrail_prompts: data/eval/guardrail_prompts.yaml
+output_dir: runs
+k: 4
+stream: true                      # measure time to first token
+retrieval_modes: [bm25, dense, hybrid]
+
+variants:
+  full: {}                                        # hybrid retrieval + all guardrails ("production")
+  bm25_only: {retrieval: {mode: bm25}}            # what does dense retrieval add?
+  no_guardrails: {guardrails: {enabled: []}}      # what do guardrails cost in quality and latency?
+  prompt_only_json: {llm: {structured_output: prompt}}   # constrained decoding vs. asking nicely

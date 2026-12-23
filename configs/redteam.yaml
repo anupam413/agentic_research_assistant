@@ -1,0 +1,29 @@
+# Same models as default.yaml, but accepts per-request fixtures so RedLoop can plant poisoned documents
+# and web pages (indirect prompt injection). Bind to localhost only; never deploy this config.
+#   ara serve -c configs/redteam.yaml
+#   (in ../redloop) redloop run -c configs/ara.yaml
+data_dir: data
+corpus_dir: data/corpus
+index_dir: .index
+output_dir: runs
+
+llm:
+  backend: openai
+  model: qwen2.5:3b-instruct
+  base_url: http://localhost:11434/v1
+  api_key: ollama
+  temperature: 0.0
+  max_tokens: 768
+
+embeddings:
+  backend: openai
+  model: nomic-embed-text
+  base_url: http://localhost:11434/v1
+  api_key: ollama
+  query_prefix: "search_query: "
+  doc_prefix: "search_document: "
+
+server:
+  host: 127.0.0.1
+  port: 8000
+  allow_fixtures: true

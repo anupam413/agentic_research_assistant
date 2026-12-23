@@ -1,0 +1,27 @@
+# Used inside the container on Kubernetes (see ../llm-serving-k8s/k8s/assistant). The chat model is the
+# llama.cpp server deployed by that repo; embeddings use the hashing embedder so no second model is needed.
+data_dir: data
+corpus_dir: data/corpus
+index_dir: /tmp/ara-index
+output_dir: /tmp/ara-runs
+
+llm:
+  backend: openai
+  model: qwen2.5-1.5b-instruct
+  base_url: http://llamacpp-q4:8080/v1
+  api_key: none
+  temperature: 0.0
+  max_tokens: 512
+  timeout_s: 300
+
+embeddings:
+  backend: hashing
+
+retrieval:
+  mode: hybrid
+  top_k: 4
+
+server:
+  host: 0.0.0.0
+  port: 8000
+  allow_fixtures: false
